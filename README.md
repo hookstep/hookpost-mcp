@@ -283,9 +283,7 @@ The MCP server itself is hosted by Hookpost; its code is not in this repo.
 
 ## Listed on
 
-[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=in.hookstep/hookpost) (`in.hookstep/hookpost`) · [GitHub MCP Registry](https://github.com/mcp/in.hookstep/hookpost) · [Glama](https://glama.ai/mcp/servers/hookstep/hookpost-mcp) · [LobeHub](https://lobehub.com/mcp/hookstep-hookpost-mcp) · [mcpservers.org](https://mcpservers.org/servers/hookstep/hookpost-mcp) · [RapidAPI](https://rapidapi.com/hookstep-hookstep-default/api/hookpost-social-media-mcp-api)
-
-[![hookstep/hookpost-mcp MCP server](https://glama.ai/mcp/servers/hookstep/hookpost-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hookstep/hookpost-mcp) [![MCP Badge](https://lobehub.com/badge/mcp/hookstep-hookpost-mcp)](https://lobehub.com/mcp/hookstep-hookpost-mcp)
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=in.hookstep/hookpost) (`in.hookstep/hookpost`) · [GitHub MCP Registry](https://github.com/mcp/in.hookstep/hookpost) · [RapidAPI](https://rapidapi.com/hookstep-hookstep-default/api/hookpost-social-media-mcp-api)
 
 ## Support
 
