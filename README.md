@@ -2,7 +2,7 @@
 
 **Hookpost by Hookstep.** A social media scheduler your AI agent can run: Claude Code, Cursor, Codex CLI, OpenClaw, ChatGPT, VS Code, Gemini CLI, or plain `npx hookpost` in a terminal. (Not related to the Shopify Flow app called HookPost.)
 
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Hookpost-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=hookpost&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22hookpost_api_key%22%2C%22description%22%3A%22Hookpost%20API%20key%20%28Settings%20%3E%20Developers%29%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fhookpost.hookstep.in%2Fapi%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Ahookpost_api_key%7D%22%7D%7D) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=hookpost&config=eyJ1cmwiOiJodHRwczovL2hvb2twb3N0Lmhvb2tzdGVwLmluL2FwaS9tY3AiLCJoZWFkZXJzIjp7IkF1dGhvcml6YXRpb24iOiJCZWFyZXIgJHtlbnY6SE9PS1BPU1RfQVBJX0tFWX0ifX0%3D) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-Install_plugin-D97757?logo=claude&logoColor=white)](#claude-code) [![Gemini CLI extension](https://img.shields.io/badge/Gemini_CLI-Install_extension-4285F4?logo=googlegemini&logoColor=white)](#gemini-cli)
+[![Open in ChatGPT](https://img.shields.io/badge/ChatGPT-Open_the_plugin-10A37F)](https://chatgpt.com/plugins/plugin_asdk_app_6ae08124eac0819192f2cd5da30d12db) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Hookpost-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=hookpost&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22hookpost_api_key%22%2C%22description%22%3A%22Hookpost%20API%20key%20%28Settings%20%3E%20Developers%29%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fhookpost.hookstep.in%2Fapi%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Ahookpost_api_key%7D%22%7D%7D) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=hookpost&config=eyJ1cmwiOiJodHRwczovL2hvb2twb3N0Lmhvb2tzdGVwLmluL2FwaS9tY3AiLCJoZWFkZXJzIjp7IkF1dGhvcml6YXRpb24iOiJCZWFyZXIgJHtlbnY6SE9PS1BPU1RfQVBJX0tFWX0ifX0%3D) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-Install_plugin-D97757?logo=claude&logoColor=white)](#claude-code) [![Gemini CLI extension](https://img.shields.io/badge/Gemini_CLI-Install_extension-4285F4?logo=googlegemini&logoColor=white)](#gemini-cli)
 
 Website: https://hookpost.hookstep.in · Setup guide: https://hookpost.hookstep.in/mcp
 
@@ -87,13 +87,15 @@ Claude adds remote servers as connectors, not through `claude_desktop_config.jso
 
 ### ChatGPT
 
-ChatGPT connects with a sign-in, so there is no key to paste. On a plan that allows custom MCP servers, add one (Settings → Apps & Connectors → Advanced → Developer mode, then **Create**) with:
+Hookpost is in ChatGPT's plugin directory. [Open Hookpost in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ae08124eac0819192f2cd5da30d12db) and press **Connect** (if ChatGPT shows **Install plugin** first, press that, then **Connect**). Then sign in to Hookpost, or create your account, and press **Authorize**. There is no URL or API key to copy.
+
+Ask "List the channels connected to my Hookpost workspace." to see that it works. To call Hookpost by name in a chat, type `@` or press **+** in the message box. What it can do there: https://hookpost.hookstep.in/chatgpt
+
+OpenAI decides by plan, workspace and region who can install a plugin ([OpenAI's page on plugins](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)), and in a company or school workspace an admin may have to allow it first. If your account does not offer the plugin, you can add Hookpost by hand on a ChatGPT plan that allows custom MCP servers (ChatGPT Free does not): **Plugins → + → Add custom MCP server**, authentication **OAuth**, client ID and secret empty, and this server URL:
 
 ```
 https://hookpost.hookstep.in/mcp-oauth
 ```
-
-Choose **OAuth** and sign in to Hookpost when ChatGPT asks.
 
 ### OpenClaw
 
@@ -283,7 +285,7 @@ The MCP server itself is hosted by Hookpost; its code is not in this repo.
 
 ## Listed on
 
-[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=in.hookstep/hookpost) (`in.hookstep/hookpost`) · [GitHub MCP Registry](https://github.com/mcp/in.hookstep/hookpost) · [RapidAPI](https://rapidapi.com/hookstep-hookstep-default/api/hookpost-social-media-mcp-api)
+[ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae08124eac0819192f2cd5da30d12db) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=in.hookstep/hookpost) (`in.hookstep/hookpost`) · [GitHub MCP Registry](https://github.com/mcp/in.hookstep/hookpost) · [RapidAPI](https://rapidapi.com/hookstep-hookstep-default/api/hookpost-social-media-mcp-api)
 
 ## Support
 

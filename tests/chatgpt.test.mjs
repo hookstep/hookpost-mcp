@@ -21,6 +21,18 @@ test('ChatGPT skill names only tools the server lists', () => {
   for (const name of named) assert.ok(OAUTH_TOOLS.includes(name), `${name} is not a live tool`);
 });
 
+test('README opens the plugin in the directory; adding the server by hand is the second way', () => {
+  const readme = read('README.md');
+  const url = 'https://chatgpt.com/plugins/plugin_asdk_app_6ae08124eac0819192f2cd5da30d12db';
+  const [, section] = readme.split('\n### ChatGPT\n');
+  const chatgpt = section.split('\n### ')[0];
+  assert.ok(chatgpt.includes(url));
+  assert.ok(chatgpt.indexOf(url) < chatgpt.indexOf('Add custom MCP server'));
+  assert.doesNotMatch(readme, /Developer mode/);
+  // every link to the plugin is the same address
+  for (const [link] of readme.matchAll(/https:\/\/chatgpt\.com\/plugins\/\w+/g)) assert.equal(link, url);
+});
+
 test('ChatGPT listing states the current price', () => {
   const plugin = JSON.parse(read('chatgpt/plugin.json'));
   const text = plugin.extensions['com.openai'].interface.longDescription;
