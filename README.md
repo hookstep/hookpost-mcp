@@ -1,8 +1,8 @@
 # Hookpost MCP server, CLI and n8n node
 
-**Hookpost by Hookstep.** A social media scheduler your AI agent can run: Claude Code, Cursor, Codex CLI, OpenClaw, ChatGPT, VS Code, Gemini CLI, or plain `npx hookpost` in a terminal. (Not related to the Shopify Flow app called HookPost.)
+**Hookpost by Hookstep.** A social media scheduler your AI agent can run: Claude Code, Cursor, Codex CLI, OpenClaw, ChatGPT, VS Code, Antigravity CLI, or plain `npx hookpost` in a terminal. (Not related to the Shopify Flow app called HookPost.)
 
-[![Open in ChatGPT](https://img.shields.io/badge/ChatGPT-Open_the_plugin-10A37F)](https://chatgpt.com/plugins/plugin_asdk_app_6ae08124eac0819192f2cd5da30d12db) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Hookpost-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=hookpost&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22hookpost_api_key%22%2C%22description%22%3A%22Hookpost%20API%20key%20%28Settings%20%3E%20Developers%29%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fhookpost.hookstep.in%2Fapi%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Ahookpost_api_key%7D%22%7D%7D) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=hookpost&config=eyJ1cmwiOiJodHRwczovL2hvb2twb3N0Lmhvb2tzdGVwLmluL2FwaS9tY3AiLCJoZWFkZXJzIjp7IkF1dGhvcml6YXRpb24iOiJCZWFyZXIgJHtlbnY6SE9PS1BPU1RfQVBJX0tFWX0ifX0%3D) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-Install_plugin-D97757?logo=claude&logoColor=white)](#claude-code) [![Gemini CLI extension](https://img.shields.io/badge/Gemini_CLI-Install_extension-4285F4?logo=googlegemini&logoColor=white)](#gemini-cli)
+[![Open in ChatGPT](https://img.shields.io/badge/ChatGPT-Open_the_plugin-10A37F)](https://chatgpt.com/plugins/plugin_asdk_app_6ae08124eac0819192f2cd5da30d12db) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Hookpost-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522hookpost%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fhookpost.hookstep.in%252Fapi%252Fmcp%2522%252C%2522headers%2522%253A%257B%2522Authorization%2522%253A%2522Bearer%2520%2524%257Benv%253AHOOKPOST_API_KEY%257D%2522%257D%257D) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=hookpost&config=eyJ1cmwiOiJodHRwczovL2hvb2twb3N0Lmhvb2tzdGVwLmluL2FwaS9tY3AiLCJoZWFkZXJzIjp7IkF1dGhvcml6YXRpb24iOiJCZWFyZXIgJHtlbnY6SE9PS1BPU1RfQVBJX0tFWX0ifX0%3D) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-Install_plugin-D97757?logo=claude&logoColor=white)](#claude-code) [![Gemini CLI extension](https://img.shields.io/badge/Gemini_CLI-Install_extension-4285F4?logo=googlegemini&logoColor=white)](#gemini-cli)
 
 Website: https://hookpost.hookstep.in · Setup guide: https://hookpost.hookstep.in/mcp
 
@@ -111,7 +111,7 @@ hookpost login
 
 ### Cursor
 
-Click **Add to Cursor** at the top of this page, then set `HOOKPOST_API_KEY` in your environment (Cursor reads `${env:HOOKPOST_API_KEY}` from it). Or add it by hand in `.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` for all projects:
+Click **Add to Cursor** at the top of this page, then set `HOOKPOST_API_KEY` in your environment (Cursor reads `${env:HOOKPOST_API_KEY}` from it). Or add it by hand in `.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` for all projects, and restart Cursor. It has been called Grok Build since 30 November 2026; the button and the files are the same.
 
 ```json
 {
@@ -124,16 +124,40 @@ Click **Add to Cursor** at the top of this page, then set `HOOKPOST_API_KEY` in 
 }
 ```
 
-### VS Code (Copilot agent mode)
+### VS Code (GitHub Copilot)
 
-Click **Install in VS Code** at the top of this page. VS Code asks for your API key once and stores it as a secret. Or add it by hand in `.vscode/mcp.json` in your workspace:
+Click **Install in VS Code** at the top of this page, then set `HOOKPOST_API_KEY` in your environment. Or add it by hand in `~/.copilot/mcp-config.json` for all projects, or `.mcp.json` at the root of one:
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "hookpost": {
       "type": "http",
       "url": "https://hookpost.hookstep.in/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" },
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+In a file you share, write `${HOOKPOST_API_KEY}` in place of `YOUR_API_KEY`. The older `.vscode/mcp.json` belongs to a part of VS Code that Microsoft removes in February 2027. Copilot also refuses entries with `${input:...}`, which the button here wrote until December 2026: change it to `${env:HOOKPOST_API_KEY}` in such an entry.
+
+### Antigravity CLI
+
+One command in your terminal. It writes the server to `~/.gemini/config/mcp_config.json`, which the Antigravity app and IDE read too:
+
+```bash
+agy mcp add --type http -H "Authorization: Bearer YOUR_API_KEY" hookpost https://hookpost.hookstep.in/api/mcp
+```
+
+Check it with `agy mcp list`. By hand, the entry takes `serverUrl` (`httpUrl` is not supported):
+
+```json
+{
+  "mcpServers": {
+    "hookpost": {
+      "serverUrl": "https://hookpost.hookstep.in/api/mcp",
       "headers": { "Authorization": "Bearer YOUR_API_KEY" }
     }
   }
@@ -142,7 +166,7 @@ Click **Install in VS Code** at the top of this page. VS Code asks for your API 
 
 ### Gemini CLI
 
-Install this repo as an extension. It asks for your API key once and keeps it in your system keychain:
+Google moved free, Google AI Pro and Ultra accounts to Antigravity CLI on 18 June 2026. With a Gemini Code Assist licence or a paid API key, install this repo as an extension. It asks for your Hookpost API key once and keeps it in your system keychain:
 
 ```bash
 gemini extensions install https://github.com/hookstep/hookpost-mcp
@@ -179,24 +203,22 @@ Install the [Hookpost power](powers/hookpost/): in the Powers panel, choose **Ad
 
 Grok adds remote MCP servers as custom connectors: open [grok.com/connectors](https://grok.com/connectors), click **New Connector → Custom**, enter `https://hookpost.hookstep.in/mcp-oauth` and sign in with your Hookpost account. For Grok Build, the [`grok/hookpost/`](grok/hookpost/) plugin installs the same server with the `hookpost` skill.
 
-### Windsurf
+### Devin Desktop (formerly Windsurf)
 
-Open Windsurf's MCP settings, choose **View raw config** to open `mcp_config.json`, and add the `hookpost` entry from [`windsurf/mcp_config.json`](windsurf/mcp_config.json):
+Open **Customize → MCPs** and its config file, `~/.config/devin/mcp_config.json` (on Windows `%APPDATA%\devin\mcp_config.json`), and add the `hookpost` entry from [`devin/mcp_config.json`](devin/mcp_config.json):
 
 ```json
 {
   "mcpServers": {
     "hookpost": {
-      "serverUrl": "https://hookpost.hookstep.in/api/mcp",
-      "headers": {
-        "Authorization": "Bearer ${env:HOOKPOST_API_KEY}"
-      }
+      "url": "https://hookpost.hookstep.in/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
     }
   }
 }
 ```
 
-Windsurf reads `HOOKPOST_API_KEY` from your environment, so the key stays out of the file. On macOS an app opened from the Dock doesn't see variables set in `.zshrc`: open Windsurf from a terminal, or put the key in the file in place of `${env:HOOKPOST_API_KEY}`. Windsurf takes `serverUrl` for remote servers, not `url`. Restart Cascade after saving.
+That file is yours alone. In a project, keep the key in `.devin/mcp_config.local.json`, which stays out of git. Devin Desktop takes `url`; Windsurf took `serverUrl`, and an entry you made there is still read.
 
 ### Microsoft Copilot Studio
 
@@ -254,7 +276,7 @@ Full command list and agent setup: [`cli/README.md`](cli/README.md).
 
 ## n8n
 
-The `n8n-nodes-hookpost` community node creates, lists and deletes posts, lists channels, finds the next free slot and uploads media from a URL. In n8n, go to **Settings → Community Nodes → Install** and enter `n8n-nodes-hookpost`. Source: [`n8n-node/`](n8n-node/).
+The `n8n-nodes-hookpost` community node creates, lists and deletes posts, lists channels, finds the next free slot and uploads media from a URL. In n8n, go to **Instance settings → Community nodes → Install** and enter `n8n-nodes-hookpost`. Source: [`n8n-node/`](n8n-node/).
 
 Three free workflow templates are in [`n8n-templates/`](n8n-templates/): posts from a spreadsheet, a new blog article from RSS, and a plan for the week. They use n8n's built-in HTTP Request node, so they also work on n8n Cloud.
 
@@ -276,7 +298,7 @@ New workspaces get 3 free posts with no card needed, in the app and through ever
 | [`powers/hookpost/`](powers/hookpost/) | Kiro power (Agent Plugins format): the hosted MCP server over OAuth plus the `hookpost` skill |
 | [`grok/hookpost/`](grok/hookpost/) | Grok Build plugin: the hosted MCP server over OAuth plus the `hookpost` skill |
 | [`llms-install.md`](llms-install.md) | Setup steps for AI agents such as Cline |
-| [`windsurf/mcp_config.json`](windsurf/mcp_config.json) | Windsurf config for the hosted MCP server |
+| [`devin/mcp_config.json`](devin/mcp_config.json) | Devin Desktop (formerly Windsurf) config for the hosted MCP server |
 | [`microsoft/`](microsoft/) | Copilot Studio custom connector, and the Microsoft 365 / Copilot certification package ([how to submit it](microsoft/README.md)) |
 | [`tests/`](tests/) | Checks for every listing manifest (`cd tests && npm ci && npm test`) |
 | [`server.json`](server.json) | The server's entry in the [official MCP Registry](https://registry.modelcontextprotocol.io), as `in.hookstep/hookpost` |

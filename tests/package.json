@@ -2,7 +2,7 @@
   "name": "hookpost-mcp-listing-tests",
   "private": true,
   "type": "module",
-  "description": "Checks the listing manifests in this repo (Microsoft, Windsurf, registry) before they are submitted.",
+  "description": "Checks the listing manifests in this repo (Microsoft, Devin Desktop, registry) before they are submitted.",
   "scripts": {
     "test": "node --test"
   },

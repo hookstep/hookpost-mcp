@@ -1,6 +1,6 @@
 // Checks every listing manifest in this repo before it is submitted anywhere:
-// the Microsoft 365 / Copilot package, the Copilot Studio connector, the Windsurf
-// config and the MCP Registry server.json. Run: cd tests && npm ci && npm test
+// the Microsoft 365 / Copilot package, the Copilot Studio connector, the Devin
+// Desktop config, the VS Code button and the MCP Registry server.json. Run: cd tests && npm ci && npm test
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -253,13 +253,27 @@ describe('Copilot Studio custom connector', () => {
   });
 });
 
-describe('Windsurf and the MCP Registry', () => {
+describe('Devin Desktop, VS Code and the MCP Registry', () => {
   const server = readJson('server.json');
 
-  test('Windsurf config uses serverUrl and reads the key from the environment', () => {
-    const { hookpost } = readJson('windsurf/mcp_config.json').mcpServers;
-    assert.equal(hookpost.serverUrl, MCP_URL);
-    assert.equal(hookpost.headers.Authorization, 'Bearer ${env:HOOKPOST_API_KEY}');
+  // docs.devin.ai/cli/extensibility/mcp/configuration, 24 Dec 2026.
+  test('Devin Desktop config uses url, not the serverUrl Windsurf took, and holds no key', () => {
+    const { hookpost } = readJson('devin/mcp_config.json').mcpServers;
+    assert.deepEqual(hookpost, { url: MCP_URL, headers: { Authorization: 'Bearer YOUR_API_KEY' } });
+  });
+
+  // Copilot in VS Code refuses a definition that asks for the key with ${input:...}
+  // (code.visualstudio.com/docs/agents/reference/mcp-configuration, 24 Dec 2026).
+  test('the "Install in VS Code" button hands over our server, with the key from the environment', () => {
+    const target = new URL(read('README.md').match(/https:\/\/vscode\.dev\/redirect\?[^)]+/)[0]).searchParams.get('url');
+    const [scheme, config] = target.split('?');
+    assert.equal(scheme, 'vscode:mcp/install');
+    assert.deepEqual(JSON.parse(decodeURIComponent(config)), {
+      name: 'hookpost',
+      type: 'http',
+      url: MCP_URL,
+      headers: { Authorization: 'Bearer ${env:HOOKPOST_API_KEY}' },
+    });
   });
 
   test('server.json points at the same hosted server', () => {

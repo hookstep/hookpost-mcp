@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hookpost": {
+      "url": "https://hookpost.hookstep.in/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}

@@ -4,7 +4,7 @@ An [n8n](https://n8n.io) community node for [Hookpost](https://hookpost.hookstep
 
 ## Installation
 
-In n8n: **Settings → Community Nodes → Install**, then enter:
+In n8n: **Instance settings → Community nodes → Install**, then enter:
 
 ```
 n8n-nodes-hookpost
