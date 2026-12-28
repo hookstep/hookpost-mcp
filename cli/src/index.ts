@@ -167,6 +167,15 @@ function flag(args: string[], name: string): string | undefined {
   return value === undefined || value.startsWith('--') ? undefined : value;
 }
 
+// `--days` for posts and analytics: a whole number from 1, or 7 when not given.
+function daysFlag(args: string[]): number {
+  const value = flag(args, 'days') ?? '7';
+  if (!/^[1-9]\d*$/.test(value)) {
+    throw new Error('--days needs a whole number, e.g. --days 7');
+  }
+  return Number(value);
+}
+
 // Repeatable flag. `--channel a --channel b` and `--channel a,b` both work, and
 // mixing them does too.
 function flags(args: string[], name: string, split = true): string[] {
@@ -648,7 +657,7 @@ async function main() {
   if (cmd === 'schedule') return createPost(argv, true);
 
   if (cmd === 'posts') {
-    const days = Number(flag(argv, 'days') || 7);
+    const days = daysFlag(argv);
     const startDate = new Date().toISOString();
     const endDate = new Date(Date.now() + days * 864e5).toISOString();
     const res = await api(
@@ -703,7 +712,7 @@ async function main() {
   }
 
   if (cmd === 'analytics') {
-    const days = Number(flag(argv, 'days') || 7);
+    const days = daysFlag(argv);
     const pos = positionals(argv);
     if (!pos[1] || (pos[1] === 'post' && !pos[2]))
       throw new Error('Usage: hookpost analytics <channelId> | analytics post <postId>');

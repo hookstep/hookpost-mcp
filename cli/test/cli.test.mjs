@@ -198,6 +198,18 @@ test('preview, analytics and mcp', async () => {
   assert.match(g.stdout, /URL: https:\/\/hookpost\.hookstep\.in\/mcp-oauth\n/);
 });
 
+test('--days that is not a whole number is refused and nothing is sent', async () => {
+  const before = requests.length;
+  for (const value of ['abc', '1.5', '0', '-3']) {
+    for (const command of [['posts'], ['analytics', 'ch-x']]) {
+      const r = await run([...command, '--days', value], { env: signedIn });
+      assert.equal(r.code, 1);
+      assert.match(r.stderr, /--days needs a whole number/);
+    }
+  }
+  assert.equal(requests.length, before);
+});
+
 test('settings for several channels at once is refused', async () => {
   const r = await run(['post', 'x', '--channel', 'a,b', '--settings', '{"title":"t"}', '--draft'], { env: signedIn });
   assert.equal(r.code, 1);
