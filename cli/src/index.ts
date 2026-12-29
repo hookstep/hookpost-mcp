@@ -407,14 +407,15 @@ async function upload(source: string): Promise<{ id: string; path: string; name?
   if (/^https?:\/\//i.test(source)) {
     return api('POST', '/upload-from-url', { url: source });
   }
+  const name = basename(source);
+  const ext = name.includes('.') ? name.split('.').pop()!.toLowerCase() : '';
+  if (!MIME[ext])
+    throw new Error(
+      `Cannot upload ${name}: hookpost upload takes ${Object.keys(MIME).map((e) => `.${e}`).join(', ')} files. Nothing was sent.`
+    );
   const buf = await fs.readFile(source);
-  const ext = source.split('.').pop()?.toLowerCase() || '';
   const form = new FormData();
-  form.append(
-    'file',
-    new Blob([buf], { type: MIME[ext] || 'application/octet-stream' }),
-    basename(source)
-  );
+  form.append('file', new Blob([buf], { type: MIME[ext] }), name);
   return api('POST', '/upload', undefined, form);
 }
 

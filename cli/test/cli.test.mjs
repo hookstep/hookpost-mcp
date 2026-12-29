@@ -185,6 +185,20 @@ test('--media uploads a local file (multipart) and a URL, then attaches both', a
   ]);
 });
 
+test('upload and --media refuse an unknown file type before sending anything', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'hp-'));
+  const file = join(dir, 'notes.txt');
+  writeFileSync(file, 'hello');
+  const beforeCount = requests.length;
+  const up = await run(['upload', file], { env: signedIn });
+  assert.equal(up.code, 1);
+  assert.match(up.stderr, /Cannot upload notes\.txt: hookpost upload takes \.png, \.jpg/);
+  const post = await run(['post', 'Pic', '--channel', 'ch-x', '--draft', '--media', file], { env: signedIn });
+  assert.equal(post.code, 1);
+  assert.match(post.stderr, /Cannot upload notes\.txt/);
+  assert.equal(requests.length, beforeCount, 'nothing reached the stand-in server');
+});
+
 test('preview, analytics and mcp', async () => {
   const p = await run(['preview', 'p-0'], { env: signedIn });
   assert.equal(p.stdout.trim(), 'https://app.example/p/p-0?share=true');
